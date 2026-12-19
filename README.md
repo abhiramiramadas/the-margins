@@ -32,6 +32,7 @@ python scripts/build.py      # writes output/index.html
 
 ## Limitations
 
+- **Substack blocks GitHub's servers** from most `*.substack.com` feeds, so on GitHub Actions only newsletters on their own domains (e.g. Experimental History, Blood in the Machine, Vittles) come through. Blocked feeds are skipped, not worked around. Built on your own machine (`python scripts/build.py`), every feed works.
 - **Feeds only show recent posts** (usually the last 10–20), so "from the stacks" can only reach back that far.
 - **Paid posts** show their public preview; the paper marks them *Paid* and won't lead with one.
 - **Quiet days happen.** If nobody publishes, the edition is short, or says so.
