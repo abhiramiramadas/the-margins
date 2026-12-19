@@ -1,0 +1,45 @@
+# The Margins
+
+**A newspaper that builds itself every morning out of the Substacks I read.**
+
+### → [Read today's edition](https://abhiramiramadas.github.io/the-margins/)
+
+Every day at 06:13 IST a GitHub Action checks about thirty newsletters (literary essays, internet culture, psychology, girlhood and style, art and odd history), picks the best new posts, and lays them out as a front page with a lead story, sections, and one older piece "from the stacks". Past editions are kept in a searchable archive.
+
+It's the sister paper of [The Daily Abby](https://github.com/abhiramiramadas/newspaper), which does the same for news. The difference: The Daily Abby rewrites news into short articles, while The Margins doesn't rewrite anything. Essays are the point, so every headline and subtitle is the writer's own, with a short excerpt and a link to read the whole piece on their site.
+
+## How it works
+
+1. **Read.** [`sources.json`](sources.json) lists the newsletters and the section each belongs to. Every Substack has an RSS feed at `/feed`, so adding one is one line.
+2. **Pick.** [`scripts/build.py`](scripts/build.py) keeps posts from the last three days that haven't run in the past three weeks, and scores them: interest keywords from [`preferences.json`](preferences.json), freshness, length (essays over quick notes), and a penalty for paywalled posts so the lead is something you can actually read. Only one piece per newsletter per day, so no single writer takes over.
+3. **Lay out.** Jinja renders [`app/edition.html`](app/edition.html): the lead with a drop cap, then a section for each topic, then a random older post from the stacks.
+4. **Publish.** The edition is saved to `output/editions/YYYY-MM-DD/`, the archive page is rebuilt, and everything is deployed to GitHub Pages.
+
+No API keys, no AI, nothing to pay for: just feeds, Python and GitHub's free tier.
+
+## Make it yours
+
+1. Fork it and turn on **Settings → Pages → Source: GitHub Actions**.
+2. Edit `sources.json` with the newsletters you read, and `preferences.json` with the masthead and the words you care about.
+3. Run **Actions → The Margins → Run workflow**.
+
+To build locally:
+
+```bash
+pip install -r requirements.txt
+python scripts/build.py      # writes output/index.html
+```
+
+## Limitations
+
+- **Feeds only show recent posts** (usually the last 10–20), so "from the stacks" can only reach back that far.
+- **Paid posts** show their public preview; the paper marks them *Paid* and won't lead with one.
+- **Quiet days happen.** If nobody publishes, the edition is short, or says so.
+- **Interest scoring is keyword matching**, so it's a nudge, not taste. Who's in `sources.json` matters far more.
+- **Scheduled runs aren't guaranteed** on GitHub, hence the second time slot.
+
+## Credits
+
+The writing belongs to the writers in `sources.json`. If you like a piece, subscribe to them.
+
+Built by [Abhirami Ramadas](https://github.com/abhiramiramadas).

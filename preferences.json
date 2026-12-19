@@ -1,0 +1,17 @@
+{
+  "masthead": "The Margins",
+  "tagline": "New essays from the corners of the internet worth reading",
+  "timezone": "Asia/Kolkata",
+  "new_within_days": 3,
+  "max_stories": 11,
+  "max_per_source": 1,
+  "dont_repeat_for_days": 21,
+  "excerpt_words": 48,
+  "interests": {
+    "books": 3, "reading": 2, "novel": 2, "literature": 3, "writing": 2, "essay": 2,
+    "internet": 3, "online": 2, "ai": 3, "algorithm": 2, "technology": 2, "tech": 2,
+    "psychology": 3, "behaviour": 2, "behavior": 2, "loneliness": 2, "attention": 2,
+    "girlhood": 3, "fashion": 2, "style": 1, "design": 2, "art": 2, "film": 1,
+    "india": 3, "kerala": 4, "history": 2, "science": 2, "notebook": 2, "taste": 2
+  }
+}
