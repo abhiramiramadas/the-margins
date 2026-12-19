@@ -348,6 +348,118 @@
       "section": "People you follow",
       "feed": "https://alancouzens.substack.com/feed",
       "follow": true
+    },
+    {
+      "name": "After Babel",
+      "author": "Jonathan Haidt",
+      "section": "Internet & Tech",
+      "feed": "https://www.afterbabel.com/feed",
+      "from": "awesome-substack"
+    },
+    {
+      "name": "The Prism",
+      "author": "Gurwinder Bhogal",
+      "section": "Mind & Behaviour",
+      "feed": "https://gurwinder.substack.com/feed",
+      "from": "awesome-substack"
+    },
+    {
+      "name": "Culture Study",
+      "author": "Anne Helen Petersen",
+      "section": "Culture & Style",
+      "feed": "https://annehelen.substack.com/feed",
+      "from": "awesome-substack"
+    },
+    {
+      "name": "Garbage Day",
+      "author": "Ryan Broderick",
+      "section": "Internet & Tech",
+      "feed": "https://www.garbageday.email/feed",
+      "from": "awesome-substack"
+    },
+    {
+      "name": "Internet Princess",
+      "author": "Rayne Fisher-Quann",
+      "section": "Culture & Style",
+      "feed": "https://internetprincess.substack.com/feed",
+      "from": "awesome-substack"
+    },
+    {
+      "name": "The Convivial Society",
+      "author": "L.M. Sacasas",
+      "section": "Internet & Tech",
+      "feed": "https://theconvivialsociety.substack.com/feed",
+      "from": "awesome-substack"
+    },
+    {
+      "name": "Ever Not Quite",
+      "author": "L.M. Anderson",
+      "section": "Internet & Tech",
+      "feed": "https://evernotquite.substack.com/feed",
+      "from": "awesome-substack"
+    },
+    {
+      "name": "Woman of Letters",
+      "author": "Naomi Kanakia",
+      "section": "Books & Ideas",
+      "feed": "https://www.woman-of-letters.com/feed",
+      "from": "awesome-substack"
+    },
+    {
+      "name": "Celine Nguyen",
+      "author": "Celine Nguyen",
+      "section": "Books & Ideas",
+      "feed": "https://celinenguyen.substack.com/feed",
+      "from": "awesome-substack"
+    },
+    {
+      "name": "The Marginalian",
+      "author": "Maria Popova",
+      "section": "Books & Ideas",
+      "feed": "https://themarginalian.substack.com/feed",
+      "from": "awesome-substack"
+    },
+    {
+      "name": "The Intrinsic Perspective",
+      "author": "Erik Hoel",
+      "section": "Mind & Behaviour",
+      "feed": "https://www.theintrinsicperspective.com/feed",
+      "from": "awesome-substack"
+    },
+    {
+      "name": "Interesting Letters",
+      "author": "Interesting Letters",
+      "section": "Art & Curiosities",
+      "feed": "https://interestingletters.substack.com/feed",
+      "from": "awesome-substack"
+    },
+    {
+      "name": "Brown History",
+      "author": "Brown History",
+      "section": "Art & Curiosities",
+      "feed": "https://brownhistory.substack.com/feed",
+      "from": "awesome-substack"
+    },
+    {
+      "name": "Trademarked",
+      "author": "Tariro Makoni",
+      "section": "Culture & Style",
+      "feed": "https://trademarked.substack.com/feed",
+      "from": "awesome-substack"
+    },
+    {
+      "name": "Dense Discovery",
+      "author": "Kai Brach",
+      "section": "Culture & Style",
+      "feed": "https://www.densediscovery.com/feed",
+      "from": "awesome-substack"
+    },
+    {
+      "name": "Communion",
+      "author": "Rebecca French",
+      "section": "Culture & Style",
+      "feed": "https://rfrench.substack.com/feed",
+      "from": "awesome-substack"
     }
   ]
 }
