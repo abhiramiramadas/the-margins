@@ -76,7 +76,7 @@ footer a { color: var(--margin); }
     <div class="deck mono">
       <span>{{ e.date }}</span>
       <span>{{ e.count }} essays · ~{{ e.minutes }} min of reading</span>
-      <span>{{ e.read_ok }} of {{ e.read_total }} newsletters checked{% if e.across_total %} · plus {{ e.across_read }} across Substack{% endif %}</span>
+      <span>{{ e.read_ok }} of {{ e.read_total }} newsletters checked{% if e.inbox %} · {{ e.inbox }} from your inbox{% endif %}{% if e.across_total %} · plus {{ e.across_read }} across Substack{% endif %}</span>
     </div>
   </header>
 

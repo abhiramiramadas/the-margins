@@ -52,3 +52,16 @@ Built by [Abhirami Ramadas](https://github.com/abhiramiramadas).
 ## Follow it in a reader app
 
 The paper has its own RSS feed at https://abhiramiramadas.github.io/the-margins/feed.xml with every story from the last week. Add that address to any RSS reader (Feedly, Inoreader, NetNewsWire, Readwise Reader) and each morning's stories arrive there.
+
+## Reading from your Gmail (recommended)
+
+Substack often blocks GitHub's servers, so the feeds come back empty. But Substack also **emails** you every post from newsletters you subscribe to, with the full article inside. If you add two repository secrets (Settings → Secrets and variables → Actions), the paper also reads those emails:
+
+- `GMAIL_USER`: your Gmail address
+- `GMAIL_APP_PASSWORD`: a Google app password from https://myaccount.google.com/apppasswords (needs 2-step verification). Not your normal password.
+
+The mailbox is opened read-only: nothing is marked read, moved or deleted ([`scripts/inbox.py`](scripts/inbox.py)). Only newsletters you're *subscribed* to send email, so subscribe (free) to the writers you follow. Delete the secrets or revoke the app password to turn it off.
+
+## All the newsletters in a reader app
+
+https://abhiramiramadas.github.io/the-margins/newsletters.opml lists every newsletter (and the paper's own feed). Import it into Feedly, Inoreader or NetNewsWire to follow them all in one go.

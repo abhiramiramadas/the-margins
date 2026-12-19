@@ -26,6 +26,9 @@ import feedparser
 import requests
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from inbox import read_inbox  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "output"
 UA = "TheMargins/1.0 (+https://github.com/abhiramiramadas/the-margins; daily reader)"
@@ -197,6 +200,29 @@ def write_feed():
     (OUT / "feed.xml").write_text(feed)
 
 
+def write_opml():
+    """All the newsletters as one file (output/newsletters.opml) that any RSS
+    reader can import in one go: Feedly, Inoreader, NetNewsWire…"""
+    from xml.sax.saxutils import quoteattr as q
+    groups = {}
+    for src in sources:
+        groups.setdefault(src["section"], []).append(src)
+    body = "\n".join(
+        f'    <outline text={q(sec)} title={q(sec)}>\n' + "\n".join(
+            f'      <outline type="rss" text={q(s["name"])} title={q(s["name"])} xmlUrl={q(s["feed"])} htmlUrl={q(s["feed"].rsplit("/feed", 1)[0])}/>'
+            for s in srcs) + "\n    </outline>"
+        for sec, srcs in groups.items())
+    (OUT / "newsletters.opml").write_text(f"""<?xml version="1.0" encoding="utf-8"?>
+<opml version="2.0">
+  <head><title>{prefs['masthead']}: all newsletters</title></head>
+  <body>
+{body}
+    <outline type="rss" text={q(prefs['masthead'])} title={q(prefs['masthead'])} xmlUrl="{SITE}feed.xml" htmlUrl="{SITE}"/>
+  </body>
+</opml>
+""")
+
+
 def main():
     edition_dir = OUT / "editions" / today
     if os.environ.get("SKIP_IF_EXISTS", "").lower() == "true" and (edition_dir / "index.html").exists():
@@ -245,6 +271,17 @@ def main():
 
     fresh_after = now - timedelta(days=prefs["new_within_days"])
     pool_all = [p for _, posts, _ in results for p in posts]
+
+    # Posts Substack emailed you: these arrive even when Substack blocks the feeds.
+    sections_by_host = {s["feed"].split("//")[-1].split("/")[0].lower(): s["section"] for s in sources}
+    inbox_posts, inbox_err = read_inbox(prefs["new_within_days"] + 2, clean, cut, prefs["excerpt_words"], sections_by_host)
+    have_urls = {p["url"] for p in pool_all}
+    inbox_new = [p for p in inbox_posts if p["url"] not in have_urls]
+    pool_all += inbox_new
+    if inbox_err:
+        print(inbox_err)
+    elif inbox_posts:
+        print(f"Inbox: {len(inbox_posts)} Substack emails, {len(inbox_new)} not already in the feeds")
     fresh = [p for p in pool_all if p["published"] and p["published"] >= fresh_after and p["url"] not in seen]
     for p in fresh:
         p["score"] = score(p)
@@ -306,6 +343,7 @@ def main():
         "count": len(picks) + len(across),
         "minutes": minutes,
         "read_ok": len(ok),
+        "inbox": len(inbox_posts),
         "read_total": len(sources),
         "failed": failed,
         "built": now.strftime("%H:%M %Z"),
@@ -331,6 +369,7 @@ def main():
     (OUT / "archive" / "index.html").write_text(env.get_template("archive.html").render(
         masthead=prefs["masthead"], editions=all_eds))
     write_feed()
+    write_opml()
     seen_path.write_text(json.dumps(seen, indent=0, sort_keys=True))
     (OUT / ".nojekyll").write_text("")
 

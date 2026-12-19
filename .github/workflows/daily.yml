@@ -35,6 +35,8 @@ jobs:
         id: build
         env:
           SKIP_IF_EXISTS: ${{ github.event_name == 'schedule' || inputs.rebuild == false }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: python scripts/build.py
       - name: Save edition
         if: steps.build.outputs.skipped != 'true'
