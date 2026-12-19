@@ -69,7 +69,7 @@ def read_inbox(days, clean, cut, excerpt_words, sections_by_host, log=print):
     if not user or not password:
         return [], None
     try:
-        box = imaplib.IMAP4_SSL("imap.gmail.com", 993, timeout=30)
+        box = imaplib.IMAP4_SSL("imap.gmail.com", 993, timeout=120)
         box.login(user, password)
     except Exception as e:  # noqa: BLE001
         return [], f"Gmail login failed ({type(e).__name__}). Check the app password secret."
@@ -77,11 +77,12 @@ def read_inbox(days, clean, cut, excerpt_words, sections_by_host, log=print):
     posts = []
     try:
         box.select('"[Gmail]/All Mail"', readonly=True)
-        since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%d-%b-%Y")
-        # Substack sends from <publication>@substack.com or the writer's own domain;
-        # every Substack email carries a List-Unsubscribe pointing at substack.com.
-        status, data = box.search(None, f'(SINCE {since} OR FROM "substack.com" HEADER List-Unsubscribe "substack.com")')
-        ids = data[0].split()[-120:] if status == "OK" and data and data[0] else []
+        # Gmail's own search (X-GM-RAW) is fast even on a huge mailbox; plain IMAP
+        # header searches scan everything and time out.
+        query = f'from:substack.com newer_than:{int(days)}d -subject:"new comment"'
+        status, data = box.search(None, "X-GM-RAW", f'"{query}"')
+        ids = data[0].split()[-80:] if status == "OK" and data and data[0] else []
+        log(f"Inbox: {len(ids)} Substack emails in the last {int(days)} days")
         for num in reversed(ids):
             status, parts = box.fetch(num, "(BODY.PEEK[])")  # PEEK: don't mark as read
             if status != "OK" or not parts or not isinstance(parts[0], tuple):
