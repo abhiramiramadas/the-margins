@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Margins — Saturday, 19 December 2026</title>
+<meta name="description" content="New essays from the corners of the internet worth reading. Edition 1, Saturday, 19 December 2026.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23f6f1e7'/><path d='M18 8v48' stroke='%23c2410c' stroke-width='3'/><text x='24' y='44' font-family='Georgia' font-size='30' fill='%231c1917'>M</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --paper:#f6f1e7; --ink:#1c1917; --muted:#6b6259; --line:#d8cfc0; --margin:#c2410c; --desk:#e4ddd0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 17px/1.6 "Source Serif 4", Georgia, serif; }
+a { color: inherit; }
+.sheet { position: relative; max-width: 1080px; margin: 28px auto; background: var(--paper); padding: 26px 48px 40px 78px; box-shadow: 0 14px 50px #0000001f; }
+.sheet::before { content: ""; position: absolute; top: 0; bottom: 0; left: 52px; border-left: 2px solid color-mix(in srgb, var(--margin) 55%, transparent); }
+.mono { font: 500 11px/1.4 "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
+.topnav { display: flex; justify-content: space-between; color: var(--muted); padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.topnav a { color: var(--margin); text-decoration: none; }
+.masthead { text-align: center; padding: 18px 0 14px; border-bottom: 3px double var(--ink); }
+.masthead h1 { font: 800 clamp(48px, 9vw, 96px)/.9 "Fraunces", serif; letter-spacing: -.045em; margin: 6px 0 10px; }
+.masthead h1 em { font-weight: 400; color: var(--margin); }
+.deck { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; flex-wrap: wrap; }
+.kicker { color: var(--margin); }
+.lead { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; padding: 30px 0; border-bottom: 1px solid var(--ink); }
+.lead h2 { font: 800 clamp(32px, 4.4vw, 48px)/1.02 "Fraunces", serif; letter-spacing: -.03em; margin: 10px 0 12px; }
+.lead h2 a, .story h3 a, .rabbit h3 a { text-decoration: none; }
+.lead h2 a:hover, .story h3 a:hover, .rabbit h3 a:hover { text-decoration: underline; text-decoration-color: var(--margin); text-underline-offset: 4px; }
+.sub { font-style: italic; color: #3f3a35; margin: 0 0 12px; }
+.excerpt { margin: 0 0 14px; color: #2d2925; }
+.excerpt::first-letter { }
+.lead .excerpt::first-letter { float: left; font: 800 62px/.8 "Fraunces", serif; padding: 6px 8px 0 0; color: var(--margin); }
+.byline { color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.read { color: var(--margin); text-decoration: none; border-bottom: 1px solid currentColor; }
+.lock { color: var(--muted); }
+.lead-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #e9e1d2; filter: saturate(.92); }
+.section { padding: 26px 0 6px; }
+.section-head { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
+.section-head h2 { font: 600 24px/1 "Fraunces", serif; margin: 0; }
+.section-head::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 28px; }
+.story { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.story img { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #e9e1d2; margin-bottom: 12px; filter: saturate(.92); }
+.story h3 { font: 600 23px/1.15 "Fraunces", serif; margin: 6px 0 8px; letter-spacing: -.01em; }
+.story .excerpt { font-size: 15px; }
+.rabbit { margin-top: 30px; padding: 22px 26px; background: #efe7d8; border-left: 4px solid var(--margin); }
+.rabbit h3 { font: 600 26px/1.15 "Fraunces", serif; margin: 8px 0; }
+.quiet { padding: 60px 0; text-align: center; color: var(--muted); }
+.quiet h2 { font: 600 34px "Fraunces", serif; color: var(--ink); }
+footer { margin-top: 34px; padding: 22px 0 0; border-top: 3px double var(--ink); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--muted); }
+footer strong { font: 600 22px "Fraunces", serif; color: var(--ink); text-transform: none; letter-spacing: 0; display: block; margin-bottom: 4px; }
+footer a { color: var(--margin); }
+@media (max-width: 760px) {
+  .sheet { margin: 0; padding: 18px 18px 30px 34px; }
+  .sheet::before { left: 20px; }
+  .lead { grid-template-columns: 1fr; gap: 18px; }
+  .lead-img { order: -1; aspect-ratio: 16/10; }
+  .deck span:nth-child(3) { display: none; }
+}
+@media print { body { background: #fff; } .sheet { box-shadow: none; margin: 0; } .topnav { display: none; } }
+</style>
+<script defer src="https://abhi-radar.vercel.app/r.js" data-site="the-margins"></script>
+</head>
+<body>
+<main class="sheet">
+  <nav class="topnav mono">
+    <a href="archive/">← All editions</a>
+    <span>No. 1 · 2026-12-19</span>
+  </nav>
+
+  <header class="masthead">
+    <div class="mono kicker">New essays from the corners of the internet worth reading</div>
+    <h1>The <em>Margins</em></h1>
+    <div class="deck mono">
+      <span>Saturday, 19 December 2026</span>
+      <span>3 essays · ~9 min of reading</span>
+      <span>8 of 30 newsletters checked</span>
+    </div>
+  </header>
+
+  
+  <section class="lead">
+    <div>
+      <div class="mono kicker">The lead · Internet &amp; Tech</div>
+      <h2><a href="https://www.bloodinthemachine.com/p/the-year-of-the-great-tech-backlash">The year of the great AI backlash</a></h2>
+      <p class="sub">Flock, data centers, an AI-inflected war, and the people who resisted it all. A look back at a wild year in tech, with 404 Media’s Jason Koebler and the Intercept’s…</p>
+      <p class="excerpt">Flock, data centers, an AI-inflected war, and the people who resisted it all. A look back at a wild year in tech, with 404 Media’s Jason Koebler and the Intercept’s Sam Biddle.</p>
+      <div class="byline mono">
+        <span>Brian Merchant · Blood in the Machine</span>
+        <span>2 min</span>
+        
+        <a class="read" href="https://www.bloodinthemachine.com/p/the-year-of-the-great-tech-backlash">Read it on their site ↗</a>
+      </div>
+    </div>
+    <div class="lead-img"></div>
+  </section>
+
+  
+  <section class="section">
+    <div class="section-head"><h2>Mind &amp; Behaviour</h2></div>
+    <div class="grid">
+      
+      <article class="story">
+        <img src="https://substackcdn.com/image/fetch/$s_!9uX2!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F16d9234c-5c8a-4d88-9b67-501407693cea_2190x1178.png" alt="" loading="lazy">
+        <div class="mono kicker">Derek Thompson</div>
+        <h3><a href="https://www.derekthompson.org/p/everything-is-going-wrong-for-ai">Who Killed the AI Trade?</a></h3>
+        <p class="excerpt">Everything is going wrong at once ... with one very big exception.</p>
+        <div class="byline mono">
+          <span>Derek Thompson</span>
+          <span>4 min</span>
+          
+          <a class="read" href="https://www.derekthompson.org/p/everything-is-going-wrong-for-ai">Read ↗</a>
+        </div>
+      </article>
+      
+    </div>
+  </section>
+  
+  <section class="section">
+    <div class="section-head"><h2>Art &amp; Curiosities</h2></div>
+    <div class="grid">
+      
+      <article class="story">
+        <img src="https://substackcdn.com/image/fetch/$s_!-zL_!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2fdcdc3d-93c1-430c-8bb8-4e203b779716_2048x1536.jpeg" alt="" loading="lazy">
+        <div class="mono kicker">Vittles</div>
+        <h3><a href="https://www.vittlesmagazine.com/p/the-last-six-of-one-of-2026-is-a">The Last Six of One of 2026 Is a Doozy</a></h3>
+        <p class="excerpt">Seco norteño, pho, surprise bakes, chakapuli and more. Plus, the Vittles Restaurants map now 550 entries!</p>
+        <div class="byline mono">
+          <span>Vittles</span>
+          <span>3 min</span>
+          
+          <a class="read" href="https://www.vittlesmagazine.com/p/the-last-six-of-one-of-2026-is-a">Read ↗</a>
+        </div>
+      </article>
+      
+    </div>
+  </section>
+  
+  
+
+  
+  <aside class="rabbit">
+    <div class="mono kicker">From the stacks · something older, picked at random</div>
+    <h3><a href="https://austinkleon.com/2026/12/02/typewriter-interview-with-john-hendrix/">Typewriter interview with John Hendrix</a></h3>
+    <p class="excerpt">My latest typewriter interview is with illustrator and author John Hendrix.</p>
+    <div class="byline mono"><span>Austin Kleon · Austin Kleon · 3 Dec</span><a class="read" href="https://austinkleon.com/2026/12/02/typewriter-interview-with-john-hendrix/">Read ↗</a></div>
+  </aside>
+  
+
+  <footer class="mono">
+    <div><strong>That's the edition.</strong>Every headline and excerpt is the writer's own. Click through and read them where they wrote it.</div>
+    <div>Built 16:11 IST · <a href="https://github.com/abhiramiramadas/the-margins">How it works</a></div>
+  </footer>
+</main>
+</body>
+</html>
