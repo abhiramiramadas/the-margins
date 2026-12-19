@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>The Margins</title>
+    <link>https://abhiramiramadas.github.io/the-margins/</link>
+    <atom:link href="https://abhiramiramadas.github.io/the-margins/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>New essays from the corners of the internet worth reading</description>
+    <language>en</language>
+    <lastBuildDate>Sat, 19 Dec 2026 22:37:07 +0530</lastBuildDate>
+    <item>
+      <title>The year of the great AI backlash</title>
+      <link>https://www.bloodinthemachine.com/p/the-year-of-the-great-tech-backlash</link>
+      <guid isPermaLink="true">https://www.bloodinthemachine.com/p/the-year-of-the-great-tech-backlash</guid>
+      <pubDate>Fri, 18 Dec 2026 08:18:36 +0000</pubDate>
+      <category>Internet &amp; Tech</category>
+      <description>Flock, data centers, an AI-inflected war, and the people who resisted it all. A look back at a wild year in tech, with 404 Media’s Jason Koebler and the Intercept’s… (Brian Merchant · Blood in the Machine · 2 min)</description>
+    </item>
+    <item>
+      <title>Who Killed the AI Trade?</title>
+      <link>https://www.derekthompson.org/p/everything-is-going-wrong-for-ai</link>
+      <guid isPermaLink="true">https://www.derekthompson.org/p/everything-is-going-wrong-for-ai</guid>
+      <pubDate>Wed, 16 Dec 2026 11:02:02 +0000</pubDate>
+      <category>Mind &amp; Behaviour</category>
+      <description>Everything is going wrong at once ... with one very big exception. (Derek Thompson · Derek Thompson · 4 min)</description>
+    </item>
+    <item>
+      <title>Vittles: Best of 2026</title>
+      <link>https://www.vittlesmagazine.com/p/vittles-best-of-2026</link>
+      <guid isPermaLink="true">https://www.vittlesmagazine.com/p/vittles-best-of-2026</guid>
+      <pubDate>Wed, 16 Dec 2026 08:45:29 +0000</pubDate>
+      <category>Art &amp; Curiosities</category>
+      <description>A list of our most read pieces from this year, plus some editors’ picks (Vittles · Vittles · 12 min)</description>
+    </item>
+    <item>
+      <title>We're Entering the Era of Vibe-Coded Reality</title>
+      <link>https://www.usermag.co/p/vibe-coded-reality-computational-conspiracism-dario-60-minutes-interview</link>
+      <guid isPermaLink="true">https://www.usermag.co/p/vibe-coded-reality-computational-conspiracism-dario-60-minutes-interview</guid>
+      <pubDate>Tue, 15 Dec 2026 17:59:49 +0000</pubDate>
+      <category>Internet &amp; Tech</category>
+      <description>People’s understanding of news events is being shaped by the custom-built software through which they consume it. (Taylor Lorenz · User Mag · 1 min)</description>
+    </item>
+  </channel>
+</rss>
