@@ -65,3 +65,9 @@ The mailbox is opened read-only: nothing is marked read, moved or deleted ([`scr
 ## All the newsletters in a reader app
 
 https://abhiramiramadas.github.io/the-margins/newsletters.opml lists every newsletter (and the paper's own feed). Import it into Feedly, Inoreader or NetNewsWire to follow them all in one go.
+
+## What I learned
+
+**When a source blocks you, find a second road in, not a way around the wall.** Substack often refuses requests from GitHub's shared servers, so some mornings the paper came out almost empty. The tempting move was to disguise the requests. Instead I found an honest second route: Substack already emails me every post I subscribe to, with the full article inside. The paper now reads my Gmail too (read-only, with an app password), and it fills up even on blocked days.
+
+The whole build story, step by step, is on [View Source](https://abhiramiramadas.github.io/view-source/projects/the-margins.html), where I explain the tech behind my projects in plain words.
