@@ -21,6 +21,7 @@ from email.utils import parseaddr, parsedate_to_datetime
 
 POST_URL = re.compile(r'https?://(?:open\.substack\.com/pub/([\w-]+)|([\w.-]+))/p/([\w-]+)', re.I)
 PAID = re.compile(r"(this post is for paid subscribers|upgrade to paid|keep reading with a 7-day free trial)", re.I)
+OFFICIAL = {"post", "on", "no-reply", "noreply", "support", "hello", "substack", "news", "reader", "digest", "messages", "notifications"}
 SKIP_SUBJECT = re.compile(r"^(welcome to|confirm your|your (weekly|daily) digest|new comment|.* (liked|replied|restacked))", re.I)
 
 
@@ -102,6 +103,9 @@ def read_inbox(days, clean, cut, excerpt_words, sections_by_host, log=print):
             if not subject or SKIP_SUBJECT.search(subject):
                 continue
             from_name, from_addr = parseaddr(_h(msg.get("From")))
+            # Substack's own mail (product news, growth tips, The Substack Post) isn't writing you chose
+            if from_addr.lower().split("@")[0] in OFFICIAL or from_name.strip().lower() in ("substack", "the substack post", "on substack"):
+                continue
             list_url = (re.search(r"<(https?://[^>]+)>", msg.get("List-URL", "") or "") or [None, ""])[1]
             html, text = _html_of(msg)
             url = _post_url(html, text, list_url)
