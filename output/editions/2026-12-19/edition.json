@@ -4,8 +4,10 @@
   "date": "Saturday, 19 December 2026",
   "iso": "2026-12-19",
   "number": 1,
+  "across_read": 0,
+  "across_total": 0,
   "count": 4,
-  "minutes": 10,
+  "minutes": 19,
   "read_ok": 8,
   "read_total": 30,
   "failed": {
@@ -32,7 +34,7 @@
     "Milk Fed": "HTTPError",
     "History Can't Hide": "HTTPError"
   },
-  "built": "19:03 IST",
+  "built": "22:06 IST",
   "stories": [
     {
       "title": "The year of the great AI backlash",
@@ -46,7 +48,7 @@
       "image": null,
       "minutes": 2,
       "paywalled": false,
-      "score": 6.56,
+      "score": 6.31,
       "date_label": "18 Dec"
     },
     {
@@ -65,19 +67,19 @@
       "date_label": "16 Dec"
     },
     {
-      "title": "The Last Six of One of 2026",
-      "url": "https://www.vittlesmagazine.com/p/the-last-six-of-one-of-2026-is-a",
+      "title": "Vittles: Best of 2026",
+      "url": "https://www.vittlesmagazine.com/p/vittles-best-of-2026",
       "author": "Vittles",
       "publication": "Vittles",
       "section": "Art & Curiosities",
-      "published": "2026-12-18T09:56:33+00:00",
-      "subtitle": "Seco norteño, pho, surprise bakes, chakapuli and more. Plus, the Vittles Restaurants map now 550 entries!",
-      "excerpt": "Seco norteño, pho, surprise bakes, chakapuli and more. Plus, the Vittles Restaurants map now 550 entries!",
-      "image": "https://substackcdn.com/image/fetch/$s_!-zL_!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2fdcdc3d-93c1-430c-8bb8-4e203b779716_2048x1536.jpeg",
-      "minutes": 3,
+      "published": "2026-12-16T08:45:29+00:00",
+      "subtitle": "A list of our most read pieces from this year, plus some editors’ picks",
+      "excerpt": "A list of our most read pieces from this year, plus some editors’ picks",
+      "image": "https://substackcdn.com/image/fetch/$s_!e9pM!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fba58c3f5-e76c-40f3-8ab3-4077ca92461a_2480x3508.jpeg",
+      "minutes": 12,
       "paywalled": false,
-      "score": 2.7,
-      "date_label": "18 Dec"
+      "score": 2.5,
+      "date_label": "16 Dec"
     },
     {
       "title": "We're Entering the Era of Vibe-Coded Reality",
