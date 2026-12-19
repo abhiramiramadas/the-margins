@@ -116,6 +116,28 @@ def fetch(src):
     return src, posts, None
 
 
+def leaderboard(item):
+    """Top newsletters in one Substack category, from substack.com's public
+    category pages. Returns them as sources; an error just means none today."""
+    name, cat_id = item
+    try:
+        r = requests.get(f"https://substack.com/api/v1/category/public/{cat_id}/all?page=0",
+                         headers={"User-Agent": UA}, timeout=20)
+        r.raise_for_status()
+        pubs = r.json().get("publications", [])
+    except Exception as e:  # noqa: BLE001
+        return name, [], f"{type(e).__name__}"
+    out = []
+    for pub in pubs:
+        base = (pub.get("base_url") or (f"https://{pub['custom_domain']}" if pub.get("custom_domain") else
+                f"https://{pub['subdomain']}.substack.com" if pub.get("subdomain") else "")).rstrip("/")
+        if not base:
+            continue
+        out.append({"name": (pub.get("name") or "").strip(), "author": (pub.get("author_name") or pub.get("name") or "").strip(),
+                    "section": name, "feed": base + "/feed", "across": True})
+    return name, out, None
+
+
 def score(post):
     text = f"{post['title']} {post['subtitle']} {post['excerpt']}".lower()
     s = sum(w for k, w in prefs["interests"].items() if re.search(rf"\b{re.escape(k)}\b", text))
@@ -142,6 +164,33 @@ def main():
     ok = [s["name"] for s, posts, err in results if not err and posts]
     failed = {s["name"]: err or "empty" for s, posts, err in results if err or not posts}
 
+    # Across Substack: the top newsletters in categories you like
+    across_cfg = prefs.get("across_substack") or {}
+    across_srcs, across_failed = [], {}
+    if across_cfg.get("categories"):
+        mine = {s["feed"].split("//")[-1].split("/")[0] for s in sources}
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            boards = list(pool.map(leaderboard, across_cfg["categories"].items()))
+        taken = set(mine)
+        for cat, pubs, err in boards:
+            if err:
+                across_failed[cat] = err
+            n = 0
+            for src in pubs:
+                host = src["feed"].split("//")[-1].split("/")[0]
+                if host in taken:
+                    continue
+                taken.add(host)
+                across_srcs.append(src)
+                n += 1
+                if n >= across_cfg.get("per_category", 6):
+                    break
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            across_results = list(pool.map(fetch, across_srcs))
+    else:
+        across_results = []
+    across_ok = sum(1 for _, posts, err in across_results if posts and not err)
+
     seen_path = OUT / "seen.json"
     seen = json.loads(seen_path.read_text()) if seen_path.exists() else {}
     cutoff_seen = (now.date() - timedelta(days=prefs["dont_repeat_for_days"])).isoformat()
@@ -165,6 +214,20 @@ def main():
         if len(picks) >= prefs["max_stories"]:
             break
 
+    across_pool = [p for _, posts, _ in across_results for p in posts
+                   if p["published"] and p["published"] >= fresh_after and p["url"] not in seen and not p["paywalled"]]
+    for p in across_pool:
+        p["score"] = score(p)
+    across_pool.sort(key=lambda p: p["score"], reverse=True)
+    across, across_per = [], set()
+    for p in across_pool:
+        if p["publication"] in across_per:
+            continue
+        across.append(p)
+        across_per.add(p["publication"])
+        if len(across) >= across_cfg.get("stories", 8):
+            break
+
     # From the stacks: one older piece, chosen by the date so reruns agree.
     older = [p for p in pool_all if p["published"] and p["published"] < fresh_after
              and p["url"] not in seen and not p["paywalled"] and p not in picks]
@@ -174,7 +237,7 @@ def main():
     for p in picks[1:]:
         sections.setdefault(p["section"], []).append(p)
 
-    for p in picks + ([rabbit] if rabbit else []):
+    for p in picks + across + ([rabbit] if rabbit else []):
         seen[p["url"]] = today
         p["date_label"] = p["published"].astimezone(tz).strftime("%-d %b") if p["published"] else ""
 
@@ -192,7 +255,10 @@ def main():
         "lead": picks[0] if picks else None,
         "sections": sections,
         "rabbit": rabbit,
-        "count": len(picks),
+        "across": across,
+        "across_read": across_ok,
+        "across_total": len(across_srcs),
+        "count": len(picks) + len(across),
         "minutes": minutes,
         "read_ok": len(ok),
         "read_total": len(sources),
@@ -206,8 +272,8 @@ def main():
     (edition_dir / "index.html").write_text(page.render(e=edition, root="../../"))
     (OUT / "index.html").write_text(page.render(e=edition, root=""))
     (edition_dir / "edition.json").write_text(json.dumps(
-        {k: v for k, v in edition.items() if k not in ("lead", "sections", "rabbit")}
-        | {"stories": [{k: (v.isoformat() if isinstance(v, datetime) else v) for k, v in p.items()} for p in picks]},
+        {k: v for k, v in edition.items() if k not in ("lead", "sections", "rabbit", "across")}
+        | {"stories": [{k: (v.isoformat() if isinstance(v, datetime) else v) for k, v in p.items()} for p in picks + across]},
         indent=2, ensure_ascii=False))
 
     # archive page
@@ -222,7 +288,10 @@ def main():
     seen_path.write_text(json.dumps(seen, indent=0, sort_keys=True))
     (OUT / ".nojekyll").write_text("")
 
-    print(f"Edition {number} for {today}: {len(picks)} stories, {len(ok)}/{len(sources)} feeds read")
+    print(f"Edition {number} for {today}: {len(picks)} stories, {len(ok)}/{len(sources)} feeds read; "
+          f"across Substack {len(across)} stories from {across_ok}/{len(across_srcs)} newsletters")
+    if across_failed:
+        print("Category pages that failed:", ", ".join(f"{k} ({v})" for k, v in across_failed.items()))
     if failed:
         print("Feeds that failed:", ", ".join(f"{k} ({v})" for k, v in failed.items()))
     gh_output("skipped", "false")

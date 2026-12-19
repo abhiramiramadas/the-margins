@@ -37,5 +37,23 @@
     "science": 2,
     "notebook": 2,
     "taste": 2
+  },
+  "across_substack": {
+    "note": "Also reads the top newsletters in these Substack categories (Substack's public leaderboards) and runs the best new posts as 'Across Substack'.",
+    "categories": {
+      "Culture": 96,
+      "Literature": 339,
+      "Technology": 4,
+      "Philosophy": 114,
+      "Science": 134,
+      "Design": 61,
+      "Art & Illustration": 15417,
+      "History": 18,
+      "Fashion": 49715,
+      "Film & TV": 76782,
+      "Fiction": 284
+    },
+    "per_category": 6,
+    "stories": 8
   }
 }

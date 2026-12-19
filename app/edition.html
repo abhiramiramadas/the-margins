@@ -75,7 +75,7 @@ footer a { color: var(--margin); }
     <div class="deck mono">
       <span>{{ e.date }}</span>
       <span>{{ e.count }} essays · ~{{ e.minutes }} min of reading</span>
-      <span>{{ e.read_ok }} of {{ e.read_total }} newsletters checked</span>
+      <span>{{ e.read_ok }} of {{ e.read_total }} newsletters checked{% if e.across_total %} · plus {{ e.across_read }} across Substack{% endif %}</span>
     </div>
   </header>
 
@@ -121,6 +121,27 @@ footer a { color: var(--margin); }
   <section class="quiet">
     <h2>A quiet day in the margins.</h2>
     <p>None of the newsletters published anything new. Good day for a book.</p>
+  </section>
+  {% endif %}
+
+  {% if e.across %}
+  <section class="section">
+    <div class="section-head"><h2>Across Substack</h2><span class="mono kicker">new from the top newsletters in categories you like</span></div>
+    <div class="grid">
+      {% for p in e.across %}
+      <article class="story">
+        {% if p.image %}<img src="{{ p.image }}" alt="" loading="lazy">{% endif %}
+        <div class="mono kicker">{{ p.section }} · {{ p.publication }}</div>
+        <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+        <p class="excerpt">{{ p.subtitle or p.excerpt }}</p>
+        <div class="byline mono">
+          <span>{{ p.author }}</span>
+          {% if p.minutes %}<span>{{ p.minutes }} min</span>{% endif %}
+          <a class="read" href="{{ p.url }}">Read ↗</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
   </section>
   {% endif %}
 
