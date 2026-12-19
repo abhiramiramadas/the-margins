@@ -28,7 +28,8 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "output"
-UA = "TheMargins/1.0 (+https://github.com/abhiramiramadas/the-margins; daily reader)"
+UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 TheMargins/1.0"
+HEADERS = {"User-Agent": UA, "Accept": "application/rss+xml, application/xml;q=0.9, */*;q=0.8"}
 
 prefs = json.loads((ROOT / "preferences.json").read_text())
 sources = json.loads((ROOT / "sources.json").read_text())["sources"]
@@ -64,7 +65,10 @@ def when(entry):
             try:
                 return parsedate_to_datetime(entry[key])
             except (TypeError, ValueError):
-                pass
+                try:
+                    return datetime.fromisoformat(str(entry[key]).replace("Z", "+00:00"))
+                except ValueError:
+                    pass
     return None
 
 
@@ -80,13 +84,51 @@ def image_of(entry):
     return m.group(1) if m else None
 
 
+def get_feed(url):
+    """Substack rate-limits busy IP ranges (like CI runners) with 403/429.
+    Back off and retry, then fall back to the publication's JSON archive."""
+    last = None
+    for wait in (0, 8, 20):
+        time.sleep(wait)
+        try:
+            r = requests.get(url, headers=HEADERS, timeout=20)
+            if r.status_code in (403, 429, 503):
+                last = f"HTTP {r.status_code}"
+                continue
+            r.raise_for_status()
+            return feedparser.parse(r.content), None
+        except requests.RequestException as e:
+            last = type(e).__name__
+    return None, last
+
+
+def from_archive(src):
+    """Substack's public archive API, used when the RSS feed refuses us."""
+    base = src["feed"].rsplit("/feed", 1)[0]
+    r = requests.get(f"{base}/api/v1/archive?sort=new&limit=12", headers={**HEADERS, "Accept": "application/json"}, timeout=20)
+    r.raise_for_status()
+    entries = []
+    for p in r.json():
+        entries.append(feedparser.FeedParserDict({
+            "title": p.get("title"),
+            "link": p.get("canonical_url"),
+            "summary": p.get("subtitle") or p.get("description") or "",
+            "published": p.get("post_date"),
+            "author": ", ".join(b.get("name", "") for b in p.get("publishedBylines") or []),
+            "media_content": [{"url": p["cover_image"]}] if p.get("cover_image") else [],
+            "_words": p.get("wordcount") or 0,
+            "_paid": p.get("audience") == "only_paid",
+        }))
+    return feedparser.FeedParserDict({"entries": entries})
+
+
 def fetch(src):
-    try:
-        r = requests.get(src["feed"], headers={"User-Agent": UA}, timeout=20)
-        r.raise_for_status()
-        feed = feedparser.parse(r.content)
-    except Exception as e:  # noqa: BLE001 - one broken feed must not stop the paper
-        return src, [], f"{type(e).__name__}"
+    feed, err = get_feed(src["feed"])
+    if feed is None or not feed.entries:
+        try:
+            feed, err = from_archive(src), None
+        except Exception as e:  # noqa: BLE001 - one broken feed must not stop the paper
+            return src, [], err or type(e).__name__
     posts = []
     for e in feed.entries[:15]:
         link = e.get("link")
@@ -94,7 +136,7 @@ def fetch(src):
         if not link or not title:
             continue
         body_html = e.get("content", [{}])[0].get("value", "") if e.get("content") else ""
-        words = len(clean(body_html).split()) if body_html else 0
+        words = e.get("_words") or (len(clean(body_html).split()) if body_html else 0)
         subtitle = clean(e.get("summary") or e.get("description") or "")
         if subtitle.startswith(title):
             subtitle = subtitle[len(title):].strip(" -—:")
@@ -110,8 +152,8 @@ def fetch(src):
             "excerpt": cut(excerpt_src, prefs["excerpt_words"]),
             "image": image_of(e),
             "minutes": max(1, round(words / 230)) if words else None,
-            "paywalled": bool(re.search(r"(paid subscribers|subscribe to read|this post is for paid)", body_html, re.I))
-            and words < 400,
+            "paywalled": bool(e.get("_paid")) or (bool(re.search(
+                r"(paid subscribers|subscribe to read|this post is for paid)", body_html, re.I)) and words < 400),
         })
     return src, posts, None
 
@@ -137,7 +179,7 @@ def main():
         gh_output("skipped", "true")
         return
 
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=3) as pool:  # gentle: Substack throttles bursts
         results = list(pool.map(fetch, sources))
     ok = [s["name"] for s, posts, err in results if not err and posts]
     failed = {s["name"]: err or "empty" for s, posts, err in results if err or not posts}
