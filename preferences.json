@@ -3,7 +3,7 @@
   "tagline": "New essays from the corners of the internet worth reading",
   "timezone": "Asia/Kolkata",
   "new_within_days": 5,
-  "max_stories": 11,
+  "max_stories": 14,
   "max_per_source": 1,
   "dont_repeat_for_days": 21,
   "excerpt_words": 48,
@@ -55,5 +55,6 @@
     },
     "per_category": 6,
     "stories": 8
-  }
+  },
+  "follow_boost": 4
 }

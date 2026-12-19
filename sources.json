@@ -1,39 +1,353 @@
 {
   "_note": "Each entry is one newsletter. Substack feeds are https://NAME.substack.com/feed or https://custom-domain/feed. Add or remove freely.",
   "sources": [
-    {"name": "personal canon", "author": "Celine Nguyen", "feed": "https://personalcanon.substack.com/feed", "section": "Books & Ideas"},
-    {"name": "sweater weather", "author": "Brandon Taylor", "feed": "https://blgtylr.substack.com/feed", "section": "Books & Ideas"},
-    {"name": "Books + Bits", "author": "Pandora Sykes", "feed": "https://pandorasykes.substack.com/feed", "section": "Books & Ideas"},
-    {"name": "Cluttered Papers", "author": "Adhithya K R", "feed": "https://clutteredpapers.substack.com/feed", "section": "Books & Ideas"},
-    {"name": "Escaping Flatland", "author": "Henrik Karlsson", "feed": "https://escapingflatland.substack.com/feed", "section": "Books & Ideas"},
-    {"name": "Unmapped Storylands", "author": "Elif Shafak", "feed": "https://unmappedstorylands.substack.com/feed", "section": "Books & Ideas"},
-    {"name": "Patchwork", "author": "Ben Roy", "feed": "https://benroy.substack.com/feed", "section": "Books & Ideas"},
-
-    {"name": "@jasmine's substack", "author": "Jasmine Sun", "feed": "https://jasmi.news/feed", "section": "Internet & Tech"},
-    {"name": "Links I Would Gchat You", "author": "Caitlin Dewey", "feed": "https://linksiwouldgchatyou.substack.com/feed", "section": "Internet & Tech"},
-    {"name": "Kyle Chayka Industries", "author": "Kyle Chayka", "feed": "https://kylechayka.substack.com/feed", "section": "Internet & Tech"},
-    {"name": "Blood in the Machine", "author": "Brian Merchant", "feed": "https://www.bloodinthemachine.com/feed", "section": "Internet & Tech"},
-    {"name": "User Mag", "author": "Taylor Lorenz", "feed": "https://www.usermag.co/feed", "section": "Internet & Tech"},
-    {"name": "Duck of Dystopia", "author": "Samit Basu", "feed": "https://samit.substack.com/feed", "section": "Internet & Tech"},
-
-    {"name": "Experimental History", "author": "Adam Mastroianni", "feed": "https://www.experimental-history.com/feed", "section": "Mind & Behaviour"},
-    {"name": "Maybe Baby", "author": "Haley Nahman", "feed": "https://haleynahman.substack.com/feed", "section": "Mind & Behaviour"},
-    {"name": "Gods & Goods", "author": "Yukta Reddy", "feed": "https://godsandgoods.substack.com/feed", "section": "Mind & Behaviour"},
-    {"name": "Derek Thompson", "author": "Derek Thompson", "feed": "https://www.derekthompson.org/feed", "section": "Mind & Behaviour"},
-    {"name": "Many Such Cases", "author": "Magdalene J. Taylor", "feed": "https://manysuchcases.substack.com/feed", "section": "Mind & Behaviour"},
-
-    {"name": "Girlhood Studies", "author": "Claire Marie Healy", "feed": "https://girlhoodstudies.substack.com/feed", "section": "Culture & Style"},
-    {"name": "Fashion Neurosis", "author": "Bella Freud", "feed": "https://fashionneurosis.substack.com/feed", "section": "Culture & Style"},
-    {"name": "Ordinary Delusions", "author": "Alec Leach", "feed": "https://alecleach.substack.com/feed", "section": "Culture & Style"},
-    {"name": "CULT INDIE", "author": "Giana Siddiqui", "feed": "https://graes.substack.com/feed", "section": "Culture & Style"},
-    {"name": "After School", "author": "Casey Lewis", "feed": "https://www.after-school.io/feed", "section": "Culture & Style"},
-    {"name": "The Scumbler", "author": "Eliza Brooke", "feed": "https://thescumbler.substack.com/feed", "section": "Culture & Style"},
-
-    {"name": "The Great Women Artists", "author": "Katy Hessel", "feed": "https://katyhessel.substack.com/feed", "section": "Art & Curiosities"},
-    {"name": "Milk Fed", "author": "Caitlyn Richardson", "feed": "https://milkfed.substack.com/feed", "section": "Art & Curiosities"},
-    {"name": "History Can't Hide", "author": "Kahlil Greene", "feed": "https://historycanthide.substack.com/feed", "section": "Art & Curiosities"},
-    {"name": "Vittles", "author": "Vittles", "feed": "https://www.vittlesmagazine.com/feed", "section": "Art & Curiosities"},
-    {"name": "Recomendo", "author": "Cool Tools Lab", "feed": "https://www.recomendo.com/feed", "section": "Art & Curiosities"},
-    {"name": "Austin Kleon", "author": "Austin Kleon", "feed": "https://austinkleon.com/feed/", "section": "Art & Curiosities"}
+    {
+      "name": "personal canon",
+      "author": "Celine Nguyen",
+      "feed": "https://personalcanon.substack.com/feed",
+      "section": "Books & Ideas"
+    },
+    {
+      "name": "sweater weather",
+      "author": "Brandon Taylor",
+      "feed": "https://blgtylr.substack.com/feed",
+      "section": "Books & Ideas"
+    },
+    {
+      "name": "Books + Bits",
+      "author": "Pandora Sykes",
+      "feed": "https://pandorasykes.substack.com/feed",
+      "section": "Books & Ideas"
+    },
+    {
+      "name": "Cluttered Papers",
+      "author": "Adhithya K R",
+      "feed": "https://clutteredpapers.substack.com/feed",
+      "section": "Books & Ideas"
+    },
+    {
+      "name": "Escaping Flatland",
+      "author": "Henrik Karlsson",
+      "feed": "https://escapingflatland.substack.com/feed",
+      "section": "Books & Ideas"
+    },
+    {
+      "name": "Unmapped Storylands",
+      "author": "Elif Shafak",
+      "feed": "https://unmappedstorylands.substack.com/feed",
+      "section": "Books & Ideas"
+    },
+    {
+      "name": "Patchwork",
+      "author": "Ben Roy",
+      "feed": "https://benroy.substack.com/feed",
+      "section": "Books & Ideas"
+    },
+    {
+      "name": "@jasmine's substack",
+      "author": "Jasmine Sun",
+      "feed": "https://jasmi.news/feed",
+      "section": "Internet & Tech"
+    },
+    {
+      "name": "Links I Would Gchat You",
+      "author": "Caitlin Dewey",
+      "feed": "https://linksiwouldgchatyou.substack.com/feed",
+      "section": "Internet & Tech"
+    },
+    {
+      "name": "Kyle Chayka Industries",
+      "author": "Kyle Chayka",
+      "feed": "https://kylechayka.substack.com/feed",
+      "section": "Internet & Tech"
+    },
+    {
+      "name": "Blood in the Machine",
+      "author": "Brian Merchant",
+      "feed": "https://www.bloodinthemachine.com/feed",
+      "section": "Internet & Tech"
+    },
+    {
+      "name": "User Mag",
+      "author": "Taylor Lorenz",
+      "feed": "https://www.usermag.co/feed",
+      "section": "Internet & Tech"
+    },
+    {
+      "name": "Duck of Dystopia",
+      "author": "Samit Basu",
+      "feed": "https://samit.substack.com/feed",
+      "section": "Internet & Tech"
+    },
+    {
+      "name": "Experimental History",
+      "author": "Adam Mastroianni",
+      "feed": "https://www.experimental-history.com/feed",
+      "section": "Mind & Behaviour"
+    },
+    {
+      "name": "Maybe Baby",
+      "author": "Haley Nahman",
+      "feed": "https://haleynahman.substack.com/feed",
+      "section": "Mind & Behaviour"
+    },
+    {
+      "name": "Gods & Goods",
+      "author": "Yukta Reddy",
+      "feed": "https://godsandgoods.substack.com/feed",
+      "section": "Mind & Behaviour"
+    },
+    {
+      "name": "Derek Thompson",
+      "author": "Derek Thompson",
+      "feed": "https://www.derekthompson.org/feed",
+      "section": "Mind & Behaviour"
+    },
+    {
+      "name": "Many Such Cases",
+      "author": "Magdalene J. Taylor",
+      "feed": "https://manysuchcases.substack.com/feed",
+      "section": "Mind & Behaviour"
+    },
+    {
+      "name": "Girlhood Studies",
+      "author": "Claire Marie Healy",
+      "feed": "https://girlhoodstudies.substack.com/feed",
+      "section": "Culture & Style"
+    },
+    {
+      "name": "Fashion Neurosis",
+      "author": "Bella Freud",
+      "feed": "https://fashionneurosis.substack.com/feed",
+      "section": "Culture & Style"
+    },
+    {
+      "name": "Ordinary Delusions",
+      "author": "Alec Leach",
+      "feed": "https://alecleach.substack.com/feed",
+      "section": "Culture & Style"
+    },
+    {
+      "name": "CULT INDIE",
+      "author": "Giana Siddiqui",
+      "feed": "https://graes.substack.com/feed",
+      "section": "Culture & Style"
+    },
+    {
+      "name": "After School",
+      "author": "Casey Lewis",
+      "feed": "https://www.after-school.io/feed",
+      "section": "Culture & Style"
+    },
+    {
+      "name": "The Scumbler",
+      "author": "Eliza Brooke",
+      "feed": "https://thescumbler.substack.com/feed",
+      "section": "Culture & Style"
+    },
+    {
+      "name": "The Great Women Artists",
+      "author": "Katy Hessel",
+      "feed": "https://katyhessel.substack.com/feed",
+      "section": "Art & Curiosities"
+    },
+    {
+      "name": "Milk Fed",
+      "author": "Caitlyn Richardson",
+      "feed": "https://milkfed.substack.com/feed",
+      "section": "Art & Curiosities"
+    },
+    {
+      "name": "History Can't Hide",
+      "author": "Kahlil Greene",
+      "feed": "https://historycanthide.substack.com/feed",
+      "section": "Art & Curiosities"
+    },
+    {
+      "name": "Vittles",
+      "author": "Vittles",
+      "feed": "https://www.vittlesmagazine.com/feed",
+      "section": "Art & Curiosities"
+    },
+    {
+      "name": "Recomendo",
+      "author": "Cool Tools Lab",
+      "feed": "https://www.recomendo.com/feed",
+      "section": "Art & Curiosities"
+    },
+    {
+      "name": "Austin Kleon",
+      "author": "Austin Kleon",
+      "feed": "https://austinkleon.com/feed/",
+      "section": "Art & Curiosities"
+    },
+    {
+      "name": "JOURNAL BY MOON",
+      "author": "Grace Moon",
+      "section": "People you follow",
+      "feed": "https://journalbymoon.substack.com/feed",
+      "follow": true
+    },
+    {
+      "name": "srishti garg",
+      "author": "srishti garg",
+      "section": "People you follow",
+      "feed": "https://srishtigarg2.substack.com/feed",
+      "follow": true
+    },
+    {
+      "name": "capcinere",
+      "author": "capcinere",
+      "section": "People you follow",
+      "feed": "https://capcinere.substack.com/feed",
+      "follow": true
+    },
+    {
+      "name": "CTRL X",
+      "author": "Yasmina Stitou",
+      "section": "People you follow",
+      "feed": "https://thectrlx.substack.com/feed",
+      "follow": true
+    },
+    {
+      "name": "voodooo",
+      "author": "voodooo",
+      "section": "People you follow",
+      "feed": "https://vedantasp.substack.com/feed",
+      "follow": true
+    },
+    {
+      "name": "The Open Letters",
+      "author": "The Open Letters",
+      "section": "People you follow",
+      "feed": "https://theopenletters.substack.com/feed",
+      "follow": true
+    },
+    {
+      "name": "Museum of Thoughts",
+      "author": "Museum of Thoughts",
+      "section": "People you follow",
+      "feed": "https://selentoygun.substack.com/feed",
+      "follow": true
+    },
+    {
+      "name": "chronic positivity",
+      "author": "chronic positivity",
+      "section": "People you follow",
+      "feed": "https://chronicpositivity.substack.com/feed",
+      "follow": true
+    },
+    {
+      "name": "Glow Up Girls Blog",
+      "author": "Glow Up Girls Blog",
+      "section": "People you follow",
+      "feed": "https://luludwe.substack.com/feed",
+      "follow": true
+    },
+    {
+      "name": "hot girls cook",
+      "author": "ashley",
+      "section": "People you follow",
+      "feed": "https://hotgirlscook.substack.com/feed",
+      "follow": true
+    },
+    {
+      "name": "Open Tabs Club",
+      "author": "The ADHD Journal",
+      "section": "People you follow",
+      "feed": "https://theadhdjournal.substack.com/feed",
+      "follow": true
+    },
+    {
+      "name": "The Psychology of Your 20s",
+      "author": "Jemma Sbeg",
+      "section": "People you follow",
+      "feed": "https://thepsychologyofyour20s.substack.com/feed",
+      "follow": true
+    },
+    {
+      "name": "a plum for sunday",
+      "author": "bea",
+      "section": "People you follow",
+      "feed": "https://aplumforsunday.substack.com/feed",
+      "follow": true
+    },
+    {
+      "name": "proof of life",
+      "author": "amal rasheed",
+      "section": "People you follow",
+      "feed": "https://amalrasheed.substack.com/feed",
+      "follow": true
+    },
+    {
+      "name": "NeuroNotes",
+      "author": "anna",
+      "section": "People you follow",
+      "feed": "https://neuronotesblog.substack.com/feed",
+      "follow": true
+    },
+    {
+      "name": "girl on earth",
+      "author": "lydia",
+      "section": "People you follow",
+      "feed": "https://realwillow.substack.com/feed",
+      "follow": true
+    },
+    {
+      "name": "perfume & letters",
+      "author": "teodoraa",
+      "section": "People you follow",
+      "feed": "https://teoocriss.substack.com/feed",
+      "follow": true
+    },
+    {
+      "name": "postcards by hasif",
+      "author": "hasif",
+      "section": "People you follow",
+      "feed": "https://hasifff.substack.com/feed",
+      "follow": true
+    },
+    {
+      "name": "good damage",
+      "author": "harls",
+      "section": "People you follow",
+      "feed": "https://harlsrana.substack.com/feed",
+      "follow": true
+    },
+    {
+      "name": "Frivolous",
+      "author": "Victoria",
+      "section": "People you follow",
+      "feed": "https://frivolousbyvictoria.substack.com/feed",
+      "follow": true
+    },
+    {
+      "name": "girl on the internet",
+      "author": "tan",
+      "section": "People you follow",
+      "feed": "https://tanishkapant.substack.com/feed",
+      "follow": true
+    },
+    {
+      "name": "0xHash",
+      "author": "0xHash",
+      "section": "People you follow",
+      "feed": "https://0xhash.substack.com/feed",
+      "follow": true
+    },
+    {
+      "name": "Sarah's Substack",
+      "author": "Sarah Schauer",
+      "section": "People you follow",
+      "feed": "https://sarahschauer.substack.com/feed",
+      "follow": true
+    },
+    {
+      "name": "The Science of Maximal Athletic Development",
+      "author": "Alan Couzens",
+      "section": "People you follow",
+      "feed": "https://alancouzens.substack.com/feed",
+      "follow": true
+    }
   ]
 }

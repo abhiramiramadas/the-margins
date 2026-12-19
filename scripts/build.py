@@ -105,6 +105,7 @@ def fetch(src):
             "author": clean(e.get("author")) or src["author"],
             "publication": src["name"],
             "section": src["section"],
+            "follow": bool(src.get("follow")),
             "published": when(e),
             "subtitle": cut(subtitle, 30) if subtitle else "",
             "excerpt": cut(excerpt_src, prefs["excerpt_words"]),
@@ -147,6 +148,8 @@ def score(post):
         s += 1
     if post["minutes"] and post["minutes"] >= 5:
         s += 1.5                              # we're here for essays
+    if post.get("follow"):
+        s += prefs.get("follow_boost", 4)      # people you follow come first
     if post["paywalled"]:
         s -= 4                                # don't lead with something you can't read
     return round(s, 2)

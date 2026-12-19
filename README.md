@@ -19,7 +19,7 @@ No API keys, no AI, nothing to pay for: just feeds, Python and GitHub's free tie
 
 ## Across Substack
 
-Besides the newsletters in `sources.json`, each edition reads Substack's public category pages (Culture, Literature, Technology, Philosophy, Science, Design, Art, History, Fashion, Film & TV, Fiction), takes the top 6 newsletters in each, and runs the 8 best new posts as an **Across Substack** section, one per newsletter, paywalled posts left out. Change the categories or numbers under `across_substack` in `preferences.json` (category ids come from `https://substack.com/api/v1/categories`).
+Besides the newsletters in `sources.json` (including everyone you follow on Substack, under "People you follow", who get a head start in the ranking), each edition reads Substack's public category pages (Culture, Literature, Technology, Philosophy, Science, Design, Art, History, Fashion, Film & TV, Fiction), takes the top 6 newsletters in each, and runs the 8 best new posts as an **Across Substack** section, one per newsletter, paywalled posts left out. Change the categories or numbers under `across_substack` in `preferences.json` (category ids come from `https://substack.com/api/v1/categories`).
 
 ## Make it yours
 
