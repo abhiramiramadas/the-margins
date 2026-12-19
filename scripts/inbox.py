@@ -76,10 +76,20 @@ def read_inbox(days, clean, cut, excerpt_words, sections_by_host, log=print):
 
     posts = []
     try:
-        box.select('"[Gmail]/All Mail"', readonly=True)
+        # "All Mail" has a different name in other languages; find it by its \\All flag.
+        folder = '"[Gmail]/All Mail"'
+        status, boxes = box.list()
+        for line in boxes or []:
+            line = line.decode(errors="ignore") if isinstance(line, bytes) else str(line)
+            if "\\All" in line:
+                folder = line.split(' "/" ')[-1].strip()
+                break
+        status, _ = box.select(folder, readonly=True)
+        if status != "OK":
+            box.select("INBOX", readonly=True)
         # Gmail's own search (X-GM-RAW) is fast even on a huge mailbox; plain IMAP
         # header searches scan everything and time out.
-        query = f'from:substack.com newer_than:{int(days)}d -subject:"new comment"'
+        query = f'from:substack.com newer_than:{int(days)}d'
         status, data = box.search(None, "X-GM-RAW", f'"{query}"')
         ids = data[0].split()[-80:] if status == "OK" and data and data[0] else []
         log(f"Inbox: {len(ids)} Substack emails in the last {int(days)} days")
@@ -124,7 +134,7 @@ def read_inbox(days, clean, cut, excerpt_words, sections_by_host, log=print):
                 "via": "email",
             })
     except Exception as e:  # noqa: BLE001
-        log(f"Inbox read stopped early: {type(e).__name__}")
+        log(f"Inbox read stopped early: {type(e).__name__}: {str(e)[:160]}")
     finally:
         try:
             box.logout()
