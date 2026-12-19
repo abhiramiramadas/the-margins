@@ -155,6 +155,48 @@ def score(post):
     return round(s, 2)
 
 
+SITE = "https://abhiramiramadas.github.io/the-margins/"
+
+
+def write_feed():
+    """The paper's own RSS feed (output/feed.xml): every story from the last
+    7 editions, newest first, so a reader app gets each morning's paper."""
+    from email.utils import format_datetime
+    from xml.sax.saxutils import escape as x
+    items = []
+    for f in sorted((OUT / "editions").glob("*/edition.json"), reverse=True)[:7]:
+        info = json.loads(f.read_text())
+        ed_time = datetime.fromisoformat(info["iso"]).replace(hour=6, tzinfo=tz)
+        for i, st in enumerate(info.get("stories", [])):
+            pub = st.get("published")
+            when_ = datetime.fromisoformat(pub) if pub else ed_time - timedelta(minutes=i)
+            desc = st.get("subtitle") or st.get("excerpt") or ""
+            meta = " · ".join(b for b in [st.get("author"), st.get("publication"),
+                                          f"{st['minutes']} min" if st.get("minutes") else ""] if b)
+            items.append(f"""    <item>
+      <title>{x(st['title'])}</title>
+      <link>{x(st['url'])}</link>
+      <guid isPermaLink="true">{x(st['url'])}</guid>
+      <pubDate>{format_datetime(when_)}</pubDate>
+      <category>{x(st.get('section') or '')}</category>
+      <description>{x(desc + (' (' + meta + ')' if meta else ''))}</description>
+    </item>""")
+    feed = f"""<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{x(prefs['masthead'])}</title>
+    <link>{SITE}</link>
+    <atom:link href="{SITE}feed.xml" rel="self" type="application/rss+xml"/>
+    <description>{x(prefs['tagline'])}</description>
+    <language>en</language>
+    <lastBuildDate>{format_datetime(now)}</lastBuildDate>
+{chr(10).join(items)}
+  </channel>
+</rss>
+"""
+    (OUT / "feed.xml").write_text(feed)
+
+
 def main():
     edition_dir = OUT / "editions" / today
     if os.environ.get("SKIP_IF_EXISTS", "").lower() == "true" and (edition_dir / "index.html").exists():
@@ -288,6 +330,7 @@ def main():
     (OUT / "archive").mkdir(exist_ok=True)
     (OUT / "archive" / "index.html").write_text(env.get_template("archive.html").render(
         masthead=prefs["masthead"], editions=all_eds))
+    write_feed()
     seen_path.write_text(json.dumps(seen, indent=0, sort_keys=True))
     (OUT / ".nojekyll").write_text("")
 

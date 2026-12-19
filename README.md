@@ -48,3 +48,7 @@ python scripts/build.py      # writes output/index.html
 The writing belongs to the writers in `sources.json`. If you like a piece, subscribe to them.
 
 Built by [Abhirami Ramadas](https://github.com/abhiramiramadas).
+
+## Follow it in a reader app
+
+The paper has its own RSS feed at https://abhiramiramadas.github.io/the-margins/feed.xml with every story from the last week. Add that address to any RSS reader (Feedly, Inoreader, NetNewsWire, Readwise Reader) and each morning's stories arrive there.

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="The Margins" href="{{ root }}feed.xml">
 <title>{{ e.masthead }} — {{ e.date }}</title>
 <meta name="description" content="{{ e.tagline }}. Edition {{ e.number }}, {{ e.date }}.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23f6f1e7'/><path d='M18 8v48' stroke='%23c2410c' stroke-width='3'/><text x='24' y='44' font-family='Georgia' font-size='30' fill='%231c1917'>M</text></svg>">
@@ -156,7 +157,7 @@ footer a { color: var(--margin); }
 
   <footer class="mono">
     <div><strong>That's the edition.</strong>Every headline and excerpt is the writer's own. Click through and read them where they wrote it.</div>
-    <div>Built {{ e.built }} · <a href="https://github.com/abhiramiramadas/the-margins">How it works</a></div>
+    <div>Built {{ e.built }} · <a href="{{ root }}feed.xml">RSS feed</a> · <a href="https://github.com/abhiramiramadas/the-margins">How it works</a></div>
   </footer>
 </main>
 </body>
