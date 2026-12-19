@@ -145,7 +145,9 @@ def main():
     seen_path = OUT / "seen.json"
     seen = json.loads(seen_path.read_text()) if seen_path.exists() else {}
     cutoff_seen = (now.date() - timedelta(days=prefs["dont_repeat_for_days"])).isoformat()
-    seen = {u: d for u, d in seen.items() if d >= cutoff_seen}
+    # Keep three weeks of history, but forget today's picks so a rebuild of
+    # today's edition can choose them again instead of skipping them.
+    seen = {u: d for u, d in seen.items() if cutoff_seen <= d < today}
 
     fresh_after = now - timedelta(days=prefs["new_within_days"])
     pool_all = [p for _, posts, _ in results for p in posts]
