@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<opml version="2.0">
+  <head><title>The Margins: all newsletters</title></head>
+  <body>
+    <outline text="Books &amp; Ideas" title="Books &amp; Ideas">
+      <outline type="rss" text="personal canon" title="personal canon" xmlUrl="https://personalcanon.substack.com/feed" htmlUrl="https://personalcanon.substack.com"/>
+      <outline type="rss" text="sweater weather" title="sweater weather" xmlUrl="https://blgtylr.substack.com/feed" htmlUrl="https://blgtylr.substack.com"/>
+      <outline type="rss" text="Books + Bits" title="Books + Bits" xmlUrl="https://pandorasykes.substack.com/feed" htmlUrl="https://pandorasykes.substack.com"/>
+      <outline type="rss" text="Cluttered Papers" title="Cluttered Papers" xmlUrl="https://clutteredpapers.substack.com/feed" htmlUrl="https://clutteredpapers.substack.com"/>
+      <outline type="rss" text="Escaping Flatland" title="Escaping Flatland" xmlUrl="https://escapingflatland.substack.com/feed" htmlUrl="https://escapingflatland.substack.com"/>
+      <outline type="rss" text="Unmapped Storylands" title="Unmapped Storylands" xmlUrl="https://unmappedstorylands.substack.com/feed" htmlUrl="https://unmappedstorylands.substack.com"/>
+      <outline type="rss" text="Patchwork" title="Patchwork" xmlUrl="https://benroy.substack.com/feed" htmlUrl="https://benroy.substack.com"/>
+      <outline type="rss" text="Woman of Letters" title="Woman of Letters" xmlUrl="https://www.woman-of-letters.com/feed" htmlUrl="https://www.woman-of-letters.com"/>
+      <outline type="rss" text="Celine Nguyen" title="Celine Nguyen" xmlUrl="https://celinenguyen.substack.com/feed" htmlUrl="https://celinenguyen.substack.com"/>
+      <outline type="rss" text="The Marginalian" title="The Marginalian" xmlUrl="https://themarginalian.substack.com/feed" htmlUrl="https://themarginalian.substack.com"/>
+    </outline>
+    <outline text="Internet &amp; Tech" title="Internet &amp; Tech">
+      <outline type="rss" text="@jasmine's substack" title="@jasmine's substack" xmlUrl="https://jasmi.news/feed" htmlUrl="https://jasmi.news"/>
+      <outline type="rss" text="Links I Would Gchat You" title="Links I Would Gchat You" xmlUrl="https://linksiwouldgchatyou.substack.com/feed" htmlUrl="https://linksiwouldgchatyou.substack.com"/>
+      <outline type="rss" text="Kyle Chayka Industries" title="Kyle Chayka Industries" xmlUrl="https://kylechayka.substack.com/feed" htmlUrl="https://kylechayka.substack.com"/>
+      <outline type="rss" text="Blood in the Machine" title="Blood in the Machine" xmlUrl="https://www.bloodinthemachine.com/feed" htmlUrl="https://www.bloodinthemachine.com"/>
+      <outline type="rss" text="User Mag" title="User Mag" xmlUrl="https://www.usermag.co/feed" htmlUrl="https://www.usermag.co"/>
+      <outline type="rss" text="Duck of Dystopia" title="Duck of Dystopia" xmlUrl="https://samit.substack.com/feed" htmlUrl="https://samit.substack.com"/>
+      <outline type="rss" text="After Babel" title="After Babel" xmlUrl="https://www.afterbabel.com/feed" htmlUrl="https://www.afterbabel.com"/>
+      <outline type="rss" text="Garbage Day" title="Garbage Day" xmlUrl="https://www.garbageday.email/feed" htmlUrl="https://www.garbageday.email"/>
+      <outline type="rss" text="The Convivial Society" title="The Convivial Society" xmlUrl="https://theconvivialsociety.substack.com/feed" htmlUrl="https://theconvivialsociety.substack.com"/>
+      <outline type="rss" text="Ever Not Quite" title="Ever Not Quite" xmlUrl="https://evernotquite.substack.com/feed" htmlUrl="https://evernotquite.substack.com"/>
+    </outline>
+    <outline text="Mind &amp; Behaviour" title="Mind &amp; Behaviour">
+      <outline type="rss" text="Experimental History" title="Experimental History" xmlUrl="https://www.experimental-history.com/feed" htmlUrl="https://www.experimental-history.com"/>
+      <outline type="rss" text="Maybe Baby" title="Maybe Baby" xmlUrl="https://haleynahman.substack.com/feed" htmlUrl="https://haleynahman.substack.com"/>
+      <outline type="rss" text="Gods &amp; Goods" title="Gods &amp; Goods" xmlUrl="https://godsandgoods.substack.com/feed" htmlUrl="https://godsandgoods.substack.com"/>
+      <outline type="rss" text="Derek Thompson" title="Derek Thompson" xmlUrl="https://www.derekthompson.org/feed" htmlUrl="https://www.derekthompson.org"/>
+      <outline type="rss" text="Many Such Cases" title="Many Such Cases" xmlUrl="https://manysuchcases.substack.com/feed" htmlUrl="https://manysuchcases.substack.com"/>
+      <outline type="rss" text="The Prism" title="The Prism" xmlUrl="https://gurwinder.substack.com/feed" htmlUrl="https://gurwinder.substack.com"/>
+      <outline type="rss" text="The Intrinsic Perspective" title="The Intrinsic Perspective" xmlUrl="https://www.theintrinsicperspective.com/feed" htmlUrl="https://www.theintrinsicperspective.com"/>
+    </outline>
+    <outline text="Culture &amp; Style" title="Culture &amp; Style">
+      <outline type="rss" text="Girlhood Studies" title="Girlhood Studies" xmlUrl="https://girlhoodstudies.substack.com/feed" htmlUrl="https://girlhoodstudies.substack.com"/>
+      <outline type="rss" text="Fashion Neurosis" title="Fashion Neurosis" xmlUrl="https://fashionneurosis.substack.com/feed" htmlUrl="https://fashionneurosis.substack.com"/>
+      <outline type="rss" text="Ordinary Delusions" title="Ordinary Delusions" xmlUrl="https://alecleach.substack.com/feed" htmlUrl="https://alecleach.substack.com"/>
+      <outline type="rss" text="CULT INDIE" title="CULT INDIE" xmlUrl="https://graes.substack.com/feed" htmlUrl="https://graes.substack.com"/>
+      <outline type="rss" text="After School" title="After School" xmlUrl="https://www.after-school.io/feed" htmlUrl="https://www.after-school.io"/>
+      <outline type="rss" text="The Scumbler" title="The Scumbler" xmlUrl="https://thescumbler.substack.com/feed" htmlUrl="https://thescumbler.substack.com"/>
+      <outline type="rss" text="Culture Study" title="Culture Study" xmlUrl="https://annehelen.substack.com/feed" htmlUrl="https://annehelen.substack.com"/>
+      <outline type="rss" text="Internet Princess" title="Internet Princess" xmlUrl="https://internetprincess.substack.com/feed" htmlUrl="https://internetprincess.substack.com"/>
+      <outline type="rss" text="Trademarked" title="Trademarked" xmlUrl="https://trademarked.substack.com/feed" htmlUrl="https://trademarked.substack.com"/>
+      <outline type="rss" text="Dense Discovery" title="Dense Discovery" xmlUrl="https://www.densediscovery.com/feed" htmlUrl="https://www.densediscovery.com"/>
+      <outline type="rss" text="Communion" title="Communion" xmlUrl="https://rfrench.substack.com/feed" htmlUrl="https://rfrench.substack.com"/>
+    </outline>
+    <outline text="Art &amp; Curiosities" title="Art &amp; Curiosities">
+      <outline type="rss" text="The Great Women Artists" title="The Great Women Artists" xmlUrl="https://katyhessel.substack.com/feed" htmlUrl="https://katyhessel.substack.com"/>
+      <outline type="rss" text="Milk Fed" title="Milk Fed" xmlUrl="https://milkfed.substack.com/feed" htmlUrl="https://milkfed.substack.com"/>
+      <outline type="rss" text="History Can't Hide" title="History Can't Hide" xmlUrl="https://historycanthide.substack.com/feed" htmlUrl="https://historycanthide.substack.com"/>
+      <outline type="rss" text="Vittles" title="Vittles" xmlUrl="https://www.vittlesmagazine.com/feed" htmlUrl="https://www.vittlesmagazine.com"/>
+      <outline type="rss" text="Recomendo" title="Recomendo" xmlUrl="https://www.recomendo.com/feed" htmlUrl="https://www.recomendo.com"/>
+      <outline type="rss" text="Austin Kleon" title="Austin Kleon" xmlUrl="https://austinkleon.com/feed/" htmlUrl="https://austinkleon.com"/>
+      <outline type="rss" text="Interesting Letters" title="Interesting Letters" xmlUrl="https://interestingletters.substack.com/feed" htmlUrl="https://interestingletters.substack.com"/>
+      <outline type="rss" text="Brown History" title="Brown History" xmlUrl="https://brownhistory.substack.com/feed" htmlUrl="https://brownhistory.substack.com"/>
+    </outline>
+    <outline text="People you follow" title="People you follow">
+      <outline type="rss" text="JOURNAL BY MOON" title="JOURNAL BY MOON" xmlUrl="https://journalbymoon.substack.com/feed" htmlUrl="https://journalbymoon.substack.com"/>
+      <outline type="rss" text="srishti garg" title="srishti garg" xmlUrl="https://srishtigarg2.substack.com/feed" htmlUrl="https://srishtigarg2.substack.com"/>
+      <outline type="rss" text="capcinere" title="capcinere" xmlUrl="https://capcinere.substack.com/feed" htmlUrl="https://capcinere.substack.com"/>
+      <outline type="rss" text="CTRL X" title="CTRL X" xmlUrl="https://thectrlx.substack.com/feed" htmlUrl="https://thectrlx.substack.com"/>
+      <outline type="rss" text="voodooo" title="voodooo" xmlUrl="https://vedantasp.substack.com/feed" htmlUrl="https://vedantasp.substack.com"/>
+      <outline type="rss" text="The Open Letters" title="The Open Letters" xmlUrl="https://theopenletters.substack.com/feed" htmlUrl="https://theopenletters.substack.com"/>
+      <outline type="rss" text="Museum of Thoughts" title="Museum of Thoughts" xmlUrl="https://selentoygun.substack.com/feed" htmlUrl="https://selentoygun.substack.com"/>
+      <outline type="rss" text="chronic positivity" title="chronic positivity" xmlUrl="https://chronicpositivity.substack.com/feed" htmlUrl="https://chronicpositivity.substack.com"/>
+      <outline type="rss" text="Glow Up Girls Blog" title="Glow Up Girls Blog" xmlUrl="https://luludwe.substack.com/feed" htmlUrl="https://luludwe.substack.com"/>
+      <outline type="rss" text="hot girls cook" title="hot girls cook" xmlUrl="https://hotgirlscook.substack.com/feed" htmlUrl="https://hotgirlscook.substack.com"/>
+      <outline type="rss" text="Open Tabs Club" title="Open Tabs Club" xmlUrl="https://theadhdjournal.substack.com/feed" htmlUrl="https://theadhdjournal.substack.com"/>
+      <outline type="rss" text="The Psychology of Your 20s" title="The Psychology of Your 20s" xmlUrl="https://thepsychologyofyour20s.substack.com/feed" htmlUrl="https://thepsychologyofyour20s.substack.com"/>
+      <outline type="rss" text="a plum for sunday" title="a plum for sunday" xmlUrl="https://aplumforsunday.substack.com/feed" htmlUrl="https://aplumforsunday.substack.com"/>
+      <outline type="rss" text="proof of life" title="proof of life" xmlUrl="https://amalrasheed.substack.com/feed" htmlUrl="https://amalrasheed.substack.com"/>
+      <outline type="rss" text="NeuroNotes" title="NeuroNotes" xmlUrl="https://neuronotesblog.substack.com/feed" htmlUrl="https://neuronotesblog.substack.com"/>
+      <outline type="rss" text="girl on earth" title="girl on earth" xmlUrl="https://realwillow.substack.com/feed" htmlUrl="https://realwillow.substack.com"/>
+      <outline type="rss" text="perfume &amp; letters" title="perfume &amp; letters" xmlUrl="https://teoocriss.substack.com/feed" htmlUrl="https://teoocriss.substack.com"/>
+      <outline type="rss" text="postcards by hasif" title="postcards by hasif" xmlUrl="https://hasifff.substack.com/feed" htmlUrl="https://hasifff.substack.com"/>
+      <outline type="rss" text="good damage" title="good damage" xmlUrl="https://harlsrana.substack.com/feed" htmlUrl="https://harlsrana.substack.com"/>
+      <outline type="rss" text="Frivolous" title="Frivolous" xmlUrl="https://frivolousbyvictoria.substack.com/feed" htmlUrl="https://frivolousbyvictoria.substack.com"/>
+      <outline type="rss" text="girl on the internet" title="girl on the internet" xmlUrl="https://tanishkapant.substack.com/feed" htmlUrl="https://tanishkapant.substack.com"/>
+      <outline type="rss" text="0xHash" title="0xHash" xmlUrl="https://0xhash.substack.com/feed" htmlUrl="https://0xhash.substack.com"/>
+      <outline type="rss" text="Sarah's Substack" title="Sarah's Substack" xmlUrl="https://sarahschauer.substack.com/feed" htmlUrl="https://sarahschauer.substack.com"/>
+      <outline type="rss" text="The Science of Maximal Athletic Development" title="The Science of Maximal Athletic Development" xmlUrl="https://alancouzens.substack.com/feed" htmlUrl="https://alancouzens.substack.com"/>
+    </outline>
+    <outline type="rss" text="The Margins" title="The Margins" xmlUrl="https://abhiramiramadas.github.io/the-margins/feed.xml" htmlUrl="https://abhiramiramadas.github.io/the-margins/"/>
+  </body>
+</opml>
