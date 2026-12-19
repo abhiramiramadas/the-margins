@@ -21,7 +21,7 @@
     "Interesting Letters": "HTTPError",
     "Dense Discovery": "empty"
   },
-  "built": "23:09 IST",
+  "built": "23:11 IST",
   "stories": [
     {
       "title": "Submit Your Essays, Stories, Poetry & Fiction",
@@ -116,7 +116,7 @@
       "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,format=auto,onerror=redirect,quality=80/uploads/asset/file/b5e3cb5e-02cf-4796-b224-a68a74d29254/Screenshot_2026-12-18_at_12.59.02_PM.png",
       "minutes": 1,
       "paywalled": false,
-      "score": 7.14,
+      "score": 7.13,
       "date_label": "19 Dec"
     },
     {
@@ -132,7 +132,7 @@
       "image": "https://substackcdn.com/image/fetch/$s_!hYG4!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc0a28a98-3dd9-416d-aef1-7a587b660fa4_735x490.jpeg",
       "minutes": 9,
       "paywalled": false,
-      "score": 6.84,
+      "score": 6.83,
       "date_label": "18 Dec"
     },
     {
@@ -340,7 +340,7 @@
       "image": "https://substackcdn.com/image/fetch/$s_!9V7f!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F23d067f7-c459-4425-9604-94c19b699991_1198x1536.jpeg",
       "minutes": 4,
       "paywalled": false,
-      "score": 7.91,
+      "score": 7.9,
       "date_label": "19 Dec"
     },
     {
@@ -372,7 +372,7 @@
       "image": "https://substack-post-media.s3.amazonaws.com/public/images/a8ec9b27-b5bf-4a08-9e5e-867d66ad0c25_2844x1600.png",
       "minutes": 14,
       "paywalled": false,
-      "score": 7.31,
+      "score": 7.3,
       "date_label": "18 Dec"
     }
   ]
