@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="alternate" type="application/rss+xml" title="The Margins" href="../../feed.xml">
+<title>The Margins — Monday, 28 December 2026</title>
+<meta name="description" content="New essays from the corners of the internet worth reading. Edition 10, Monday, 28 December 2026.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23f6f1e7'/><path d='M18 8v48' stroke='%23c2410c' stroke-width='3'/><text x='24' y='44' font-family='Georgia' font-size='30' fill='%231c1917'>M</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --paper:#f6f1e7; --ink:#1c1917; --muted:#6b6259; --line:#d8cfc0; --margin:#c2410c; --desk:#e4ddd0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 17px/1.6 "Source Serif 4", Georgia, serif; }
+a { color: inherit; }
+.sheet { position: relative; max-width: 1080px; margin: 28px auto; background: var(--paper); padding: 26px 48px 40px 78px; box-shadow: 0 14px 50px #0000001f; }
+.sheet::before { content: ""; position: absolute; top: 0; bottom: 0; left: 52px; border-left: 2px solid color-mix(in srgb, var(--margin) 55%, transparent); }
+.mono { font: 500 11px/1.4 "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
+.topnav { display: flex; justify-content: space-between; color: var(--muted); padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.topnav a { color: var(--margin); text-decoration: none; }
+.masthead { text-align: center; padding: 18px 0 14px; border-bottom: 3px double var(--ink); }
+.masthead h1 { font: 800 clamp(48px, 9vw, 96px)/.9 "Fraunces", serif; letter-spacing: -.045em; margin: 6px 0 10px; }
+.masthead h1 em { font-weight: 400; color: var(--margin); }
+.deck { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; flex-wrap: wrap; }
+.kicker { color: var(--margin); }
+.lead { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; padding: 30px 0; border-bottom: 1px solid var(--ink); }
+.lead h2 { font: 800 clamp(32px, 4.4vw, 48px)/1.02 "Fraunces", serif; letter-spacing: -.03em; margin: 10px 0 12px; }
+.lead h2 a, .story h3 a, .rabbit h3 a { text-decoration: none; }
+.lead h2 a:hover, .story h3 a:hover, .rabbit h3 a:hover { text-decoration: underline; text-decoration-color: var(--margin); text-underline-offset: 4px; }
+.sub { font-style: italic; color: #3f3a35; margin: 0 0 12px; }
+.excerpt { margin: 0 0 14px; color: #2d2925; }
+.excerpt::first-letter { }
+.lead .excerpt::first-letter { float: left; font: 800 62px/.8 "Fraunces", serif; padding: 6px 8px 0 0; color: var(--margin); }
+.byline { color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.read { color: var(--margin); text-decoration: none; border-bottom: 1px solid currentColor; }
+.lock { color: var(--muted); }
+.lead-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: #e9e1d2; filter: saturate(.92); }
+.section { padding: 26px 0 6px; }
+.section-head { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
+.section-head h2 { font: 600 24px/1 "Fraunces", serif; margin: 0; }
+.section-head::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 28px; }
+.story { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.story img { width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #e9e1d2; margin-bottom: 12px; filter: saturate(.92); }
+.story h3 { font: 600 23px/1.15 "Fraunces", serif; margin: 6px 0 8px; letter-spacing: -.01em; }
+.story .excerpt { font-size: 15px; }
+.rabbit { margin-top: 30px; padding: 22px 26px; background: #efe7d8; border-left: 4px solid var(--margin); }
+.rabbit h3 { font: 600 26px/1.15 "Fraunces", serif; margin: 8px 0; }
+.quiet { padding: 60px 0; text-align: center; color: var(--muted); }
+.quiet h2 { font: 600 34px "Fraunces", serif; color: var(--ink); }
+footer { margin-top: 34px; padding: 22px 0 0; border-top: 3px double var(--ink); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--muted); }
+footer strong { font: 600 22px "Fraunces", serif; color: var(--ink); text-transform: none; letter-spacing: 0; display: block; margin-bottom: 4px; }
+footer a { color: var(--margin); }
+@media (max-width: 760px) {
+  .sheet { margin: 0; padding: 18px 18px 30px 34px; }
+  .sheet::before { left: 20px; }
+  .lead { grid-template-columns: 1fr; gap: 18px; }
+  .lead-img { order: -1; aspect-ratio: 16/10; }
+  .deck span:nth-child(3) { display: none; }
+}
+@media print { body { background: #fff; } .sheet { box-shadow: none; margin: 0; } .topnav { display: none; } }
+</style>
+<script defer src="https://abhi-radar.vercel.app/r.js" data-site="the-margins"></script>
+</head>
+<body>
+<main class="sheet">
+  <nav class="topnav mono">
+    <a href="../../archive/">← All editions</a>
+    <span>No. 10 · 2026-12-28</span>
+  </nav>
+
+  <header class="masthead">
+    <div class="mono kicker">New essays from the corners of the internet worth reading</div>
+    <h1>The <em>Margins</em></h1>
+    <div class="deck mono">
+      <span>Monday, 28 December 2026</span>
+      <span>7 essays · ~43 min of reading</span>
+      <span>13 of 70 newsletters checked · 14 from your inbox</span>
+    </div>
+  </header>
+
+  
+  <section class="lead">
+    <div>
+      <div class="mono kicker">The lead · People you follow</div>
+      <h2><a href="https://harlsrana.substack.com/p/20s-without-a-girlhood">20’s without a girlhood</a></h2>
+      
+      <p class="excerpt">i have an embarrassing amount of saved pictures of girls doing things together on my pinterest. girls getting ready together , girls going on holiday, girls celebrating birthdays, girls sitting around dinner tables, girls having cute sleepovers - all these little snippets of a friendship that look so…</p>
+      <div class="byline mono">
+        <span>harls, from good damage · harls, from good damage</span>
+        <span>10 min</span>
+        
+        <a class="read" href="https://harlsrana.substack.com/p/20s-without-a-girlhood">Read it on their site ↗</a>
+      </div>
+    </div>
+    <img class="lead-img" src="https://substackcdn.com/image/fetch/$s_!qYwB!,w_72,h_72,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F450c3480-8fd6-41d7-ae25-a2bad1b5bf76_517x517.png" alt="" loading="eager">
+  </section>
+
+  
+  <section class="section">
+    <div class="section-head"><h2>People you follow</h2></div>
+    <div class="grid">
+      
+      <article class="story">
+        <img src="https://substackcdn.com/image/fetch/$s_!Fzhb!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa464c297-a8bb-40e1-b7bd-f1579627a4fd_736x734.jpeg" alt="" loading="lazy">
+        <div class="mono kicker">hasif 💌 from postcards by hasif</div>
+        <h3><a href="https://hasifff.substack.com/p/the-loneliness-of-becoming">The Loneliness of Becoming</a></h3>
+        <p class="excerpt">I think one of the strangest experiences in life is finding yourself somewhere you desperately wanted to be and realising that you have absolutely no idea how to feel about it. You spend so much time imagining what life would look like once you leave, once you move…</p>
+        <div class="byline mono">
+          <span>hasif 💌 from postcards by hasif</span>
+          <span>6 min</span>
+          
+          <a class="read" href="https://hasifff.substack.com/p/the-loneliness-of-becoming">Read ↗</a>
+        </div>
+      </article>
+      
+      <article class="story">
+        <img src="https://substackcdn.com/image/fetch/$s_!lFDz!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffbe8c8b1-9e97-4684-a715-19bfa2773c70_1100x220.png" alt="" loading="lazy">
+        <div class="mono kicker">teoo from perfume &amp; letters</div>
+        <h3><a href="https://teoocriss.substack.com/p/some-people-will-never-clap-for-you">some people will never clap for you, and that&#39;s exactly why you&#39;ll do it
+ anyway</a></h3>
+        <p class="excerpt">Not everyone has to be your biggest fan. Some people aren&#39;t even your target audience, and that&#39;s perfectly fine. You cannot expect everyone to understand your decisions, appreciate your ambitions or celebrate every little thing you do. Some people will watch you do everything except wish you well.…</p>
+        <div class="byline mono">
+          <span>teoo from perfume &amp; letters</span>
+          <span>6 min</span>
+          
+          <a class="read" href="https://teoocriss.substack.com/p/some-people-will-never-clap-for-you">Read ↗</a>
+        </div>
+      </article>
+      
+    </div>
+  </section>
+  
+  <section class="section">
+    <div class="section-head"><h2>From your inbox</h2></div>
+    <div class="grid">
+      
+      <article class="story">
+        <img src="https://substackcdn.com/image/fetch/$s_!lbY_!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9c44c454-da84-4348-b95b-260b5332536c_333x333.jpeg" alt="" loading="lazy">
+        <div class="mono kicker">Nela from Letters from Nela</div>
+        <h3><a href="https://lettersfromnela.substack.com/p/how-to-detach-from-everything-that">how to detach from everything that drains you (without becoming cold)</a></h3>
+        <p class="excerpt">hi friend, It’s late, and you should be asleep, but you’re reading a message for the third time. Not because it says anything new, but because you’re hoping that this time it will. You’ve already analysed the full stop at the end, the eleven minutes it took them…</p>
+        <div class="byline mono">
+          <span>Nela from Letters from Nela</span>
+          <span>8 min</span>
+          
+          <a class="read" href="https://lettersfromnela.substack.com/p/how-to-detach-from-everything-that">Read ↗</a>
+        </div>
+      </article>
+      
+      <article class="story">
+        <img src="https://substackcdn.com/image/fetch/$s_!2ySo!,w_72,h_72,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fadf1bb3a-4e01-4360-9890-52c07c4354f8_1080x1080.png" alt="" loading="lazy">
+        <div class="mono kicker">Steven Reese from Read Your Color</div>
+        <h3><a href="https://stevenjreese.substack.com/p/your-december-release-report">Your December Release Report</a></h3>
+        <p class="excerpt">It feels like no one releases a book in December. Which, after a quick little research session, is pretty much true across the publishing world. This makes sense when you think about it. After all, anyone who puts their sweat, tears, and more tears into their novel/memoir/book is…</p>
+        <div class="byline mono">
+          <span>Steven Reese from Read Your Color</span>
+          <span>3 min</span>
+          
+          <a class="read" href="https://stevenjreese.substack.com/p/your-december-release-report">Read ↗</a>
+        </div>
+      </article>
+      
+      <article class="story">
+        <img src="https://substackcdn.com/image/fetch/$s_!qOvo!,w_72,h_72,c_fill,f_auto,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb24a0e20-e221-4b9a-971f-6efdf09542be_1280x1280.png" alt="" loading="lazy">
+        <div class="mono kicker">Smart is Sexy</div>
+        <h3><a href="https://smartissexy.substack.com/p/seductive-intellect-power-perspective-fdf">Seductive Intellect: Power, Perspective &amp; Intellectual Ambition</a></h3>
+        <p class="excerpt">Lately I’ve been thinking about the power of not being afraid of what’s true, why familiarity is not the same thing as security, the distinction between proximity to wealth and proximity to influence, and what makes someone genuinely interesting. Also: suburban murder mysteries, lip blushing, the underrated sexiness…</p>
+        <div class="byline mono">
+          <span>Smart is Sexy</span>
+          <span>6 min</span>
+          
+          <a class="read" href="https://smartissexy.substack.com/p/seductive-intellect-power-perspective-fdf">Read ↗</a>
+        </div>
+      </article>
+      
+    </div>
+  </section>
+  
+  <section class="section">
+    <div class="section-head"><h2>Art &amp; Curiosities</h2></div>
+    <div class="grid">
+      
+      <article class="story">
+        <img src="https://substackcdn.com/image/fetch/$s_!a5Gl!,w_256,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd96ab40f-6a21-4900-ab5b-358e4b6bfb07_800x800.png" alt="" loading="lazy">
+        <div class="mono kicker">Recomendo</div>
+        <h3><a href="https://www.recomendo.com/p/sharpen-your-knives-love-letters">Sharpen your knives / Love letters to friends / Play with clay</a></h3>
+        <p class="excerpt">Recomendo - issue #547</p>
+        <div class="byline mono">
+          <span>Kevin Kelly</span>
+          <span>4 min</span>
+          
+          <a class="read" href="https://www.recomendo.com/p/sharpen-your-knives-love-letters">Read ↗</a>
+        </div>
+      </article>
+      
+    </div>
+  </section>
+  
+  
+
+  
+
+  
+  <aside class="rabbit">
+    <div class="mono kicker">From the stacks · something older, picked at random</div>
+    <h3><a href="https://www.vittlesmagazine.com/p/a-mock-turtle-a-scotch-woodcock-and">A Mock Turtle, A Scotch Woodcock and A Bath Chap Walk Into A Bar</a></h3>
+    <p class="excerpt">B. Penhale is the most conceptual restaurant opening of the year, but are its stories getting in the way of a coherent menu? A review by Ruby Tandoh.</p>
+    <div class="byline mono"><span>Vittles · Vittles · 11 Dec</span><a class="read" href="https://www.vittlesmagazine.com/p/a-mock-turtle-a-scotch-woodcock-and">Read ↗</a></div>
+  </aside>
+  
+
+  <footer class="mono">
+    <div><strong>That's the edition.</strong>Every headline and excerpt is the writer's own. Click through and read them where they wrote it.</div>
+    <div>Built 12:51 IST · <a href="../../feed.xml">RSS feed</a> · <a href="https://github.com/abhiramiramadas/the-margins">How it works</a></div>
+  </footer>
+</main>
+</body>
+</html>
